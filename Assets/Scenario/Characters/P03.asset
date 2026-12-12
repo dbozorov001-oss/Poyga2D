@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8118c6c474936474eaf6e90d598b60eb, type: 3}
+  m_Name: P03
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.CharacterData
+  id: P03
+  displayName: Ma'mur Ergashev
+  age: 56
+  role: Bosh mexanik, jamoaning tajribali ustozi.
+  externalGoal: Mashinani ishonchli va xavfsiz saqlash.
+  innerNeed: Yillar oldingi avariya uchun o'zini kechirish va yangi avlodga ishonish.
+  motivation: Haydovchilar sog'lig'ini asrash.
+  fear: Yangi texnologiyalarni va xatoni takrorlashni.
+  conflict: Jasur bilan (eski va yangi usul); Sardor bilan CH03 qarori bo'yicha.
+  speechStyle: "Juda qisqa gaplar, maqollar, qo'pol lekin g'amxo'r ohang (\xABQo'l bilan sezmasang, mashina gapirmaydi\xBB)."
+  finalChange: 'END01: Jasurni shogird sifatida qabul qiladi. END02: dalil topishga yordam beradi. END03: jim, lekin jamoada qoladi.'
+  relations:
+  - targetId: P01
+    kind: ustoz
+    note: CH03(a) tanlansa, yashirin kuzatuvni (SC07) ochadi.
+  - targetId: P05
+    kind: ziddiyat
+    note: Texnologiyaga ishonmaydi.

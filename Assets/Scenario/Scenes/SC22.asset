@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC22
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC22
+  title: 'Yakun: Mavsum tugadi'
+  type: 5
+  missionId: M05
+  entry: []
+  location: Ustaxona, mavsum oxiri
+  participants:
+  - P01
+  - P03
+  - P04
+  - P05
+  purpose: END03 yakuniy sahnasi (zaxira).
+  events: 'Mavsum tugadi: jamoa omon, sir yopiq, Anvar chempion.'
+  choiceIds: []
+  lines:
+  - id: SC22-01
+    speaker: NARR
+    choice: 
+    text: "Mavsum tugadi. Jadvalda \xABYo'lbars Racing\xBB o'rtada."
+    showIf: []
+    effects: []
+    next: 
+  - id: SC22-02
+    speaker: P02
+    choice: 
+    text: Turon Motors chempion. Hammasi yaxshi, Sardor. Shunday emasmi?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC22-03
+    speaker: P01
+    choice: 
+    text: Nima bo'lganini bilaman, Anvar aka. Hozircha isbotim yo'q.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC22-04
+    speaker: P03
+    choice: 
+    text: Ustaxona turibdi. Bu ham gap.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC22-05
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin men qolaman. Ikkinchi mavsumda ko'rishamiz.
+    showIf:
+    - variable: f_madina_loyal
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC22-06
+    speaker: P04
+    choice: 
+    text: Menga boshqa jamoa taklif qilishdi. O'ylab ko'raman.
+    showIf:
+    - variable: f_madina_loyal
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC22-07
+    speaker: NARR
+    choice: 
+    text: 'YAKUN 3: Mavsum tugadi. Qarz to''liq yopilmadi, lekin jamoa tirik.'
+    showIf: []
+    effects: []
+    next: 
+  effects: []
+  exits: []

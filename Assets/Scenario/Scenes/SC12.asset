@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC12
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC12
+  title: Kesilgan shlang
+  type: 0
+  missionId: M03
+  entry: []
+  location: Pit-lane, poygadan keyin
+  participants:
+  - P01
+  - P03
+  - P05
+  purpose: Sabotaj faktini ko'rsatish.
+  events: 'Ma''mur sovutish shlangini ko''rsatadi: kesilgan. Jasur oqarib ketadi.'
+  choiceIds: []
+  lines:
+  - id: SC12-01
+    speaker: NARR
+    choice: 
+    text: Poygadan keyin pit-lane. Ma'mur sovutish shlangini ushlab turibdi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC12-02
+    speaker: P03
+    choice: 
+    text: Qara. Kesilgan. Yirtilmagan, kesilgan.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC12-03
+    speaker: P05
+    choice: 
+    text: Ya'ni... balki eskirgandir, Ma'mur aka? Material fatigue... charchash...
+    showIf: []
+    effects: []
+    next: 
+  - id: SC12-04
+    speaker: P03
+    choice: 
+    text: Eskirgan shlang bunaqa tekis kesilmaydi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC12-05
+    speaker: P01
+    choice: 
+    text: Demak, kimdir mashinamizga tegdi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC12-06
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin shunda ham podiumga chiqdik!
+    showIf:
+    - variable: race_result
+      op: 2
+      value: 2
+    effects: []
+    next: 
+  - id: SC12-07
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin shu sabab to'xtadimmi?
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC12-08
+    speaker: NARR
+    choice: 
+    text: Sabotaj endi taxmin emas. Bu ko'rinib turgan haqiqat.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC12-09
+    speaker: NARR
+    choice: 
+    text: Lekin kimdir kechasi ustaxonada izlarni tozalab ketgandek.
+    showIf:
+    - variable: f_anvar_deal
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  effects:
+  - variable: evidence
+    op: 0
+    value: 1
+    onlyIf: []
+  - variable: evidence
+    op: 0
+    value: -1
+    onlyIf:
+    - variable: f_anvar_deal
+      op: 0
+      value: 1
+  exits:
+  - conditions: []
+    nextSceneId: SC13
+    note: Avtomatik

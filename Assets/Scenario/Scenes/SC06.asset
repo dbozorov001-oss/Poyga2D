@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC06
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC06
+  title: Telemetriya kechasi
+  type: 3
+  missionId: M02
+  entry:
+  - variable: f_telemetry
+    op: 0
+    value: 1
+  location: Ustaxona, Jasurning ish joyi
+  participants:
+  - P01
+  - P05
+  purpose: Telemetriya sozlashni qiyinlashtirmaydi; g'ayritabiiy bosim ko'rsatkichlari topiladi.
+  events: Jasur sensor ma'lumotlarini ko'rsatadi. Bir sensor g'alati qiymat beradi. U tezda mavzuni o'zgartiradi.
+  choiceIds: []
+  lines:
+  - id: SC06-01
+    speaker: NARR
+    choice: 
+    text: Jasur ekranni sizga buradi. Chiziqlar notekis.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC06-02
+    speaker: P05
+    choice: 
+    text: Mana, sensor to'rt... bosim to'satdan tushyapti. Bu normal emas, ya'ni bo'lmasligi kerak.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC06-03
+    speaker: P01
+    choice: 
+    text: Qachon boshlandi?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC06-04
+    speaker: P05
+    choice: 
+    text: Kecha kechqurun. Yoki... balki sensor xato qiladi. Men qayta tekshiraman.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC06-05
+    speaker: NARR
+    choice: 
+    text: Jasur gapni tez o'zgartirdi. Siz buni eslab qoldingiz.
+    showIf: []
+    effects: []
+    next: 
+  effects:
+  - variable: evidence
+    op: 0
+    value: 1
+    onlyIf: []
+  exits:
+  - conditions: []
+    nextSceneId: SC08
+    note: Avtomatik

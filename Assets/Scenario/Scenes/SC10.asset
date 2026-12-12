@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC10
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC10
+  title: Shina tanlovi
+  type: 1
+  missionId: M03
+  entry: []
+  location: Pit-lane, yomg'ir boshlanmoqda
+  participants:
+  - P01
+  - P03
+  purpose: 'Ob-havo qoidasi: shina tanlovi poyga rejimini o''zgartiradi.'
+  events: Ma'mur osmonga qaraydi. Qaror vaqt bosimi ostida.
+  choiceIds:
+  - CH05
+  lines:
+  - id: SC10-01
+    speaker: NARR
+    choice: 
+    text: Osmon qorayib ketdi. Birinchi tomchilar trassaga tushdi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC10-02
+    speaker: P03
+    choice: 
+    text: Yomg'ir. Quruq shinada mashina sovundek sirpanadi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC10-03
+    speaker: P01
+    choice: 
+    text: Qanday shina qo'yamiz?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC10-04a
+    speaker: PLAYER
+    choice: CH05
+    text: Zaxiradagi yomg'ir shinalarini qo'ying.
+    showIf:
+    - variable: f_tires
+      op: 0
+      value: 1
+    effects:
+    - variable: f_wet_tyres
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC10-05a
+  - id: SC10-04b
+    speaker: PLAYER
+    choice: CH05
+    text: Yomg'ir shinalarini sotib olamiz.
+    showIf:
+    - variable: f_tires
+      op: 0
+      value: 0
+    - variable: budget
+      op: 2
+      value: 2
+    effects:
+    - variable: budget
+      op: 0
+      value: -2
+      onlyIf: []
+    - variable: f_wet_tyres
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC10-05b
+  - id: SC10-04c
+    speaker: PLAYER
+    choice: CH05
+    text: Quruq shinada chiqamiz. Tavakkal qilamiz.
+    showIf: []
+    effects:
+    - variable: f_wet_tyres
+      op: 1
+      value: 0
+      onlyIf: []
+    next: SC10-05c
+  - id: SC10-05a
+    speaker: P03
+    choice: 
+    text: Shinani oldindan olgan eding. Aqling bor.
+    showIf: []
+    effects: []
+    next: SC11
+  - id: SC10-05b
+    speaker: P03
+    choice: 
+    text: Pul ketdi. Lekin yo'l quruq bo'lmaydi.
+    showIf: []
+    effects: []
+    next: SC11
+  - id: SC10-05c
+    speaker: P03
+    choice: 
+    text: Sen boshliqsan. Men aytdim.
+    showIf: []
+    effects: []
+    next: SC11
+  effects: []
+  exits:
+  - conditions: []
+    nextSceneId: SC11
+    note: CH05 ning har qanday varianti

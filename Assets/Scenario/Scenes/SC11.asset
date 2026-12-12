@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC11
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC11
+  title: Yomg'irli poyga
+  type: 2
+  missionId: M03
+  entry: []
+  location: Yomg'irli aylana trassa
+  participants:
+  - P01
+  - P04
+  purpose: 'Murakkablashgan kombinatsiya: yo''nalish + nitro + sirpanish nazorati.'
+  events: 'f_wet_tyres=1: yopishqoq (grip) rejimi. f_wet_tyres=0: sirpanish rejimi, nitro xavfli.'
+  choiceIds: []
+  lines:
+  - id: SC11-01
+    speaker: NARR
+    choice: 
+    text: Yomg'ir shinalari yo'lni ushlab turibdi. Chiziqni aniq suring.
+    showIf:
+    - variable: f_wet_tyres
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC11-02
+    speaker: NARR
+    choice: 
+    text: Quruq shina sirpanadi. Nitroni ehtiyotkor ishlating!
+    showIf:
+    - variable: f_wet_tyres
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC11-03
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin yo'l oynadek!
+    showIf: []
+    effects: []
+    next: 
+  - id: SC11-04
+    speaker: P04
+    choice: 
+    text: Mana bu poyga! Yomg'irda ham g'olibmiz!
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 3
+    effects: []
+    next: 
+  - id: SC11-05
+    speaker: P04
+    choice: 
+    text: Podium. Yomg'irda bu katta narsa.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 2
+    effects: []
+    next: 
+  - id: SC11-06
+    speaker: P04
+    choice: 
+    text: Tugatdim. Oyoqlarim titrayapti.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC11-07
+    speaker: NARR
+    choice: 
+    text: Mashina yo'ldan chiqib ketdi. Bu safar ochko yo'q.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  effects:
+  - variable: points
+    op: 0
+    value: 25
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 3
+  - variable: points
+    op: 0
+    value: 15
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 2
+  - variable: points
+    op: 0
+    value: 8
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 1
+  exits:
+  - conditions: []
+    nextSceneId: SC12
+    note: Natijadan qat'i nazar

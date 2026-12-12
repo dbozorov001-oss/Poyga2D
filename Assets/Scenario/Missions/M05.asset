@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82d627179a1fbf846bc6fc4fcc0f2482, type: 3}
+  m_Name: M05
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.MissionData
+  id: M05
+  title: Final bosqich
+  plotRole: Kulminatsiya va yakunga yo'l.
+  sceneIds:
+  - SC17
+  - SC18
+  - SC19
+  - SC20
+  - SC21
+  - SC22
+  entryScene: SC17
+  exitScenes:
+  - SC20
+  - SC21
+  - SC22
+  unlockCondition: M04 tugagan (SC16 ko'rilgan).
+  goal: Final poygani o'ynash va mavsum natijasini belgilash.
+  situationChange: Yakun (END01..END03) tanlanadi.
+  choiceIds:
+  - CH08
+  durationMin: 4
+  passport: "IDENTIFIKATSIYA: Syujetdagi o'rni: kulminatsiya va yakun. Kirish sahnasi: SC17. Chiqish sahnalari: SC20, SC21, SC22. Sahnalar: SC17\u2013SC22.\nISHGA TUSHIRISH: M04 tugagan (SC16 ko'rilgan) bo'lsa ochiladi. Holat barcha avvalgi qarorlarning yig'indisi. Maqsad: \xABFinal poygani o'ynash va mavsum natijasini belgilash\xBB.\nVAZIFA VA HARAKATLAR: Maqsad: final strategiyani tanlash, poygani tugatish, yakunni olish. Harakatlar: SC17 dialog (DC04, CH08) \u2192 SC18 final poyga \u2192 SC19 natijalar \u2192 SC20/SC21/SC22. Natija: race_result, points, f_exposed.\nZIDDIYAT: To'siqlar: eng murakkab trassa; barcha qarorlar oqibati. Yechim usullari: (1) xavfsiz strategiya; (2) tavakkal: Madina bilan hujum (cheksiz nitro zonalari, xato jazosi katta); (3) dalilni hakamlarga topshirish (sabotajni fosh qilish).\nTANLOV: CH08 (SC17): (a) doim mavjud; (b) f_madina_loyal == 1 va trust \u2265 3; (c) evidence \u2265 3. Oqibatlar: f_risk_plan yoki f_exposed; yakun ustuvorligi SC19 da.\nYAKUNLANISH: Muvaffaqiyat: poyga tugatildi va yakun berildi. Muvaffaqiyatsizlik: race_result = 0, ochko yo'q, lekin yakun baribir beriladi (zaxira END03). Keyingi: yakun sahnasi. Hech bir holat finalsiz qolmaydi.\nMOBIL SESSIYA: Taxminiy vaqt: \u22484 daqiqa (yakun sahnasi bilan \u22485). Saqlash: CH08 dan keyin, poyga natijasidan keyin, yakun sahnasiga kirishda. Pauza: poyga to'xtaydi. Chiqish: yakun sahnasidan chiqilsa u qayta ko'rsatiladi. Qaytish: yakun tanlangan bo'lsa \xABYakunni ko'rish\xBB tugmasi."

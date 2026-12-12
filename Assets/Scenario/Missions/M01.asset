@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82d627179a1fbf846bc6fc4fcc0f2482, type: 3}
+  m_Name: M01
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.MissionData
+  id: M01
+  title: Mavsum ochilishi
+  plotRole: O'rgatish, dunyo va maqsadni tanishtirish.
+  sceneIds:
+  - SC01
+  - SC02
+  - SC03
+  - SC04
+  entryScene: SC01
+  exitScenes:
+  - SC04
+  unlockCondition: Yangi o'yin boshlanganda ochiq.
+  goal: Jamoani va asosiy boshqaruvni tanish; birinchi byudjetni taqsimlash; mashq poygasini tugatish.
+  situationChange: Byudjet birinchi marta sarflanadi va Madina bilan munosabat shakllanadi.
+  choiceIds:
+  - CH01
+  - CH02
+  durationMin: 4
+  passport: "IDENTIFIKATSIYA: Syujetdagi o'rni: kirish va o'rgatish. Kirish sahnasi: SC01. Chiqish sahnasi: SC04 (keyin M02, SC05). Sahnalar: SC01\u2013SC04.\nISHGA TUSHIRISH: Yangi o'yin boshlanganda ochiq. Holat: budget=5, trust=2, evidence=0, points=0. Maqsad zastavkada va maqsadlar jurnalida e'lon qilinadi: \xABJamoani tanish va birinchi mashqni tugatish\xBB.\nVAZIFA VA HARAKATLAR: Maqsad: jamoani tanish, byudjetni taqsimlash, mashq poygasini tugatish. Harakatlar: SC01 matnni o'qish (tegish) \u2192 SC02 dialog (DC01, CH01) \u2192 SC03 mashq (burilish chizig'i: surish; nitro: bosib turish) \u2192 SC04 dialog (CH02). Tekshiriladigan natija: CH01 va CH02 tasdiqlangan, SC03 da race_result \u2265 1.\nZIDDIYAT: To'siqlar: byudjet kam (5 birlik), Madinaning qo'rquvi, Ma'murning shubhasi. Yechim usullari: (1) dvigatelga 2 birlik (tezlik), (2) shinaga 1 birlik (barqarorlik), (3) 1 birlik ustama haq (ishonch).\nTANLOV: CH01 (SC02): (a) budget \u2265 2; (b) budget \u2265 1; (c) doim mavjud. CH02 (SC04): uchala variant doim mavjud. Dialog tanlovi: DC01. Oqibatlar: f_engine, f_tires (M03/M04 da kechiktirilgan), trust, f_madina_loyal (M05 da kechiktirilgan).\nYAKUNLANISH: Muvaffaqiyat: SC03 tugatildi, CH01 va CH02 qabul qilindi. Muvaffaqiyatsizlik: race_result = 0 \u2192 xarajatsiz takrorlash. Mukofot: CH oqibatlari. Sarf: budget \u22121\u2026\u22122. Keyingi: SC05 (M02).\nMOBIL SESSIYA: Taxminiy vaqt: \u22484 daqiqa. Saqlash nuqtalari: SC01 boshi, SC02 da CH01 dan keyin, SC03 natijasi, SC04 da CH02 dan keyin. Pauza: poyga avtomatik to'xtaydi. Chiqish: dialogdan chiqilsa shu qatordan, poygadan chiqilsa poyga boshidan davom etadi. Qaytish: 2 gapli eslatma kartasi."

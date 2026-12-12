@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ed330d4a96d174595f7c4bea9fc919, type: 3}
+  m_Name: race_result
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.VariableData
+  id: race_result
+  displayName: Oxirgi poyga natijasi
+  type: 0
+  initial: 0
+  min: 0
+  max: 3
+  description: 0 = poygani tugatmadi (DNF), 1 = tugatdi, 2 = podium, 3 = g'alaba.
+  rules: Poyga mexanikasi tomonidan har poyga oxirida o'rnatiladi (0..3). Keyingi poygagacha saqlanadi, shu sababli har poyga boshida 0 ga tushiriladi.

@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC19
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC19
+  title: Mavsum natijasi
+  type: 4
+  missionId: M05
+  entry: []
+  location: Taqdirlash maydoni
+  participants:
+  - P01
+  - P02
+  - P04
+  purpose: Yakunni ustuvorlik bo'yicha tanlash.
+  events: Hakamlar yakuniy jadvalni e'lon qiladi.
+  choiceIds: []
+  lines:
+  - id: SC19-01
+    speaker: NARR
+    choice: 
+    text: Hakamlar yakuniy jadvalni e'lon qildilar.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC19-02
+    speaker: P02
+    choice: 
+    text: Sardor, ko'rishamiz. Hozircha qaysi tarafda turishni hal qil.
+    showIf:
+    - variable: f_exposed
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC19-03
+    speaker: P04
+    choice: 
+    text: Ochkolarimiz yetarli bo'lsa kerak! Qani, jadvalga qaraylik.
+    showIf:
+    - variable: points
+      op: 2
+      value: 50
+    effects: []
+    next: 
+  - id: SC19-04
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin ochko kam. Bu bizga og'ir.
+    showIf:
+    - variable: points
+      op: 3
+      value: 49
+    effects: []
+    next: 
+  effects: []
+  exits:
+  - conditions:
+    - variable: f_exposed
+      op: 0
+      value: 1
+    nextSceneId: SC21
+    note: '1-ustuvorlik: END02'
+  - conditions:
+    - variable: points
+      op: 2
+      value: 50
+    - variable: trust
+      op: 2
+      value: 3
+    nextSceneId: SC20
+    note: '2-ustuvorlik: END01'
+  - conditions: []
+    nextSceneId: SC22
+    note: 'Zaxira: END03'

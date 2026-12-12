@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC20
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC20
+  title: 'Yakun: Chempion jamoa'
+  type: 5
+  missionId: M05
+  entry: []
+  location: Taqdirlash maydoni
+  participants:
+  - P01
+  - P02
+  - P03
+  - P04
+  - P05
+  purpose: END01 yakuniy sahnasi.
+  events: 'Chempion jamoa: qarz yopiladi, Madina taklif oladi, Anvar yo''qotishni tan oladi.'
+  choiceIds: []
+  lines:
+  - id: SC20-01
+    speaker: NARR
+    choice: 
+    text: "Taqdirlash maydoni. \xABYo'lbars Racing\xBB yuqori o'rinda."
+    showIf: []
+    effects: []
+    next: 
+  - id: SC20-02
+    speaker: P01
+    choice: 
+    text: Qarz yopildi. Hali ko'p ish bor, lekin ustaxona ochiq.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC20-03
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin bu faqat boshlanishi. Katta jamoadan taklif keldi!
+    showIf: []
+    effects: []
+    next: 
+  - id: SC20-04
+    speaker: P03
+    choice: 
+    text: Jasur shogirdim bo'ladi. Qo'li to'g'ri.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC20-05
+    speaker: P03
+    choice: 
+    text: Jasursiz qiyin bo'ldi. Lekin biz uddaladik.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC20-06
+    speaker: P02
+    choice: 
+    text: Yutdingiz, Sardor. Turon uchun og'ir kun. Yangi yo'l izlayman.
+    showIf:
+    - variable: f_anvar_deal
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC20-07
+    speaker: P02
+    choice: 
+    text: Shartnoma bor edi. Siz uni bajardingiz. Men... yangi homiy qidiraman.
+    showIf:
+    - variable: f_anvar_deal
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC20-08
+    speaker: NARR
+    choice: 
+    text: Ustaxona eshigi ochiq. Keyingi mavsum boshlanmoqda.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC20-09
+    speaker: NARR
+    choice: 
+    text: 'YAKUN 1: Chempion jamoa.'
+    showIf: []
+    effects: []
+    next: 
+  effects: []
+  exits: []

@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f13ada578353dbb499e1eccbc47c01d1, type: 3}
+  m_Name: END01
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.EndingData
+  id: END01
+  title: Chempion jamoa
+  priority: 2
+  isFallback: 0
+  conditions:
+  - variable: points
+    op: 2
+    value: 50
+  - variable: trust
+    op: 2
+    value: 3
+  finalSceneId: SC20
+  summary: Jamoa yuqori o'rinni oladi va qarzni yopadi (sabotaj hakamlarga fosh qilinmagan). Agar fosh qilingan bo'lsa, END02 ustuvor.
+  fates: Sardor ishonchli rahbar; Anvar yo'qotishni tan oladi; Ma'mur Jasurga ishonadi (agar f_jasur_stays=1); Madina katta jamoadan taklif oladi.

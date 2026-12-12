@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f13ada578353dbb499e1eccbc47c01d1, type: 3}
+  m_Name: END02
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.EndingData
+  id: END02
+  title: Haqiqat narxi
+  priority: 1
+  isFallback: 0
+  conditions:
+  - variable: f_exposed
+    op: 0
+    value: 1
+  finalSceneId: SC21
+  summary: Sabotaj hakamlarga fosh qilinadi; Turon Motors diskvalifikatsiya qilinadi.
+  fates: Anvar fosh bo'ladi; Jasurning taqdiri f_jasur_stays ga bog'liq; jamoa natijasi points ga qarab o'zgaradi.

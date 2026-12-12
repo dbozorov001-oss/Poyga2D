@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b98ef0e2a2026e4fba44ea73e078437, type: 3}
+  m_Name: CH03
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.ChoiceData
+  id: CH03
+  sceneId: SC05
+  prompt: Mashinani qanday sozlaymiz?
+  changesMissionMethod: 1
+  delayedNote: f_old_way / f_telemetry -> SC06 yoki SC07 (faqat bittasi ochiladi); sozlash usuli (maslahatsiz yoki maslahatli) o'zgaradi.
+  options:
+  - label: Ma'murning eski usuli
+    playerLine: Ma'mur aka, bu safar sizning yo'lingiz.
+    conditions: []
+    effects:
+    - variable: f_old_way
+      op: 1
+      value: 1
+      onlyIf: []
+    nextSceneId: SC07
+  - label: Jasurning telemetriyasi
+    playerLine: Jasur, ma'lumotlarni ko'raylik.
+    conditions:
+    - variable: budget
+      op: 2
+      value: 1
+    effects:
+    - variable: budget
+      op: 0
+      value: -1
+      onlyIf: []
+    - variable: f_telemetry
+      op: 1
+      value: 1
+      onlyIf: []
+    nextSceneId: SC06

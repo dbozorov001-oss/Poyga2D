@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b98ef0e2a2026e4fba44ea73e078437, type: 3}
+  m_Name: CH08
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.ChoiceData
+  id: CH08
+  sceneId: SC17
+  prompt: Final poygadan oldin strategiyani tanlang.
+  changesMissionMethod: 1
+  delayedNote: f_risk_plan -> hujum rejimi; f_exposed -> SC19 da END02 ustuvorligi.
+  options:
+  - label: Xavfsiz strategiya
+    playerLine: Ochko yig'amiz. Tavakkal qilmaymiz.
+    conditions: []
+    effects: []
+    nextSceneId: SC18
+  - label: 'Tavakkal: Madina bilan hujum'
+    playerLine: Madina, bu poygada oxirigacha bosamiz.
+    conditions:
+    - variable: f_madina_loyal
+      op: 0
+      value: 1
+    - variable: trust
+      op: 2
+      value: 3
+    effects:
+    - variable: f_risk_plan
+      op: 1
+      value: 1
+      onlyIf: []
+    nextSceneId: SC18
+  - label: Dalilni hakamlarga topshirish
+    playerLine: Poygadan oldin hakamlarga hamma dalilni topshiraman.
+    conditions:
+    - variable: evidence
+      op: 2
+      value: 3
+    effects:
+    - variable: f_exposed
+      op: 1
+      value: 1
+      onlyIf: []
+    nextSceneId: SC18

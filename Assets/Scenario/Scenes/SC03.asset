@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC03
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC03
+  title: Saralash mashqi (o'rgatish)
+  type: 2
+  missionId: M01
+  entry: []
+  location: Mashq trassasi
+  participants:
+  - P01
+  - P04
+  purpose: 'Xavfsiz sinov: burilish chizig''i va nitro mexanikasi.'
+  events: Madina mashqda aylanadi; o'yinchi burilish chizig'ini suradi (swipe), nitroni bosib turadi (hold). Ochko berilmaydi.
+  choiceIds: []
+  lines:
+  - id: SC03-01
+    speaker: NARR
+    choice: 
+    text: Mashq trassasi. Burilish chizig'ini suring. Nitro uchun tugmani bosib turing.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC03-02
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin sekinroq boshlayman. Burilishlarni sinab ko'raman.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC03-03
+    speaker: P03
+    choice: 
+    text: Nitroni uzoq ushlama. Dvigatel qizadi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC03-04
+    speaker: P04
+    choice: 
+    text: Tugatdim! Hali yaxshi emas, lekin tuzatsa bo'ladi.
+    showIf:
+    - variable: race_result
+      op: 2
+      value: 1
+    effects: []
+    next: 
+  - id: SC03-05
+    speaker: NARR
+    choice: 
+    text: Mashq to'xtadi. Yana urinib ko'ring. Hech narsa yo'qotilmadi.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  effects: []
+  exits:
+  - conditions:
+    - variable: race_result
+      op: 0
+      value: 0
+    nextSceneId: SC03
+    note: 'Muvaffaqiyatsizlik: xarajatsiz takrorlash'
+  - conditions: []
+    nextSceneId: SC04
+    note: Tugatilgan

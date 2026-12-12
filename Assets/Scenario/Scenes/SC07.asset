@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC07
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC07
+  title: Ma'murning eski sirlari
+  type: 3
+  missionId: M02
+  entry:
+  - variable: f_old_way
+    op: 0
+    value: 1
+  location: Ustaxona, past qavat
+  participants:
+  - P01
+  - P03
+  purpose: Ma'mur qo'li bilan mashinadagi g'ayritabiiy izni topadi va Sardorga ishonadi.
+  events: "Ma'mur birlashmada tirnalgan iz ko'rsatadi: \xABBu o'zi sinmagan\xBB."
+  choiceIds: []
+  lines:
+  - id: SC07-01
+    speaker: NARR
+    choice: 
+    text: Ma'mur sizni past qavatga chaqiradi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC07-02
+    speaker: P03
+    choice: 
+    text: Seni boshliq qilganim bejiz emas ekan. So'rading, shuning uchun aytaman.
+    showIf:
+    - variable: f_mamur_respect
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC07-03
+    speaker: P03
+    choice: 
+    text: Ko'rdingmi bu izni? Tirnalgan. O'zi sinmaydi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC07-04
+    speaker: P01
+    choice: 
+    text: Kimdir ataylab qilganmi?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC07-05
+    speaker: P03
+    choice: 
+    text: 'Ataylab. Qo''lim sezdi. Otangga so''z bergandim: ko''zimni ochiq tutaman.'
+    showIf: []
+    effects: []
+    next: 
+  - id: SC07-06
+    speaker: NARR
+    choice: 
+    text: Ma'mur sizga ishonib sirni aytdi.
+    showIf: []
+    effects: []
+    next: 
+  effects:
+  - variable: evidence
+    op: 0
+    value: 1
+    onlyIf: []
+  - variable: trust
+    op: 0
+    value: 1
+    onlyIf: []
+  exits:
+  - conditions: []
+    nextSceneId: SC08
+    note: Avtomatik

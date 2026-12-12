@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8118c6c474936474eaf6e90d598b60eb, type: 3}
+  m_Name: P05
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.CharacterData
+  id: P05
+  displayName: Jasur Tursunov
+  age: 22
+  role: Telemetriya muhandisi, jamoaning eng yosh a'zosi.
+  externalGoal: Ma'lumotga asoslangan yondashuvni jamoada joriy qilish va karyera qurish.
+  innerNeed: Qarzdan qutulish va hurmat qozonish.
+  motivation: Oilasining qarzini yopish.
+  fear: Qarzi sababli ishdan haydalish va oilasi oldida sharmanda bo'lish.
+  conflict: Ma'mur bilan (usul); Anvar bilan (qarz orqali sabotajga majbur qilingan); o'z vijdoni bilan.
+  speechStyle: "Texnik atamalar va ingliz so'zlari (\xABdata\xBB, \xABsensor\xBB), cho'zilgan izohlar; asabiylashsa, gap bo'laklanadi."
+  finalChange: f_jasur_stays=1 bo'lsa jamoada ishonch qozonadi; aks holda ketadi, lekin to'g'ri ish qiladi.
+  relations:
+  - targetId: P02
+    kind: bog'liq
+    note: Anvarga qarzdor; sabotajchi.
+  - targetId: P03
+    kind: ziddiyat
+    note: Usul va yosh ziddiyati.
+  - targetId: P01
+    kind: boshliq
+    note: CH06(a) va CH07 qarorlari taqdirni belgilaydi.

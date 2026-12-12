@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC13
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC13
+  title: Tergov kechasi
+  type: 1
+  missionId: M04
+  entry: []
+  location: Ustaxona
+  participants:
+  - P01
+  - P03
+  - P04
+  - P05
+  purpose: Shubhani qanday boshqarishni tanlash.
+  events: Hamma bir-biriga shubha bilan qaraydi. Sardor bir qaror qabul qilishi kerak.
+  choiceIds:
+  - CH06
+  lines:
+  - id: SC13-01
+    speaker: NARR
+    choice: 
+    text: Ustaxona. Hamma bir-biriga shubha bilan qaraydi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC13-02
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin kim qildi? Shu odam bilan bitta stolda ovqat yeymizmi?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC13-03
+    speaker: P03
+    choice: 
+    text: Bu yerda begonalar yo'q. Faqat bizning odamlar.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC13-04
+    speaker: P05
+    choice: 
+    text: Men... men hech narsa qilmadim. Faqat data. Faqat sensorlar.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC13-05
+    speaker: P01
+    choice: 
+    text: Bir-birimizga ishonamiz deb o'ylayman. Shundaymi?
+    showIf:
+    - variable: trust
+      op: 2
+      value: 3
+    effects: []
+    next: 
+  - id: SC13-06
+    speaker: P01
+    choice: 
+    text: Ishonch yetmayapti. Buni his qilyapman.
+    showIf:
+    - variable: trust
+      op: 3
+      value: 2
+    effects: []
+    next: 
+  - id: SC13-07a
+    speaker: PLAYER
+    choice: DC03
+    text: Ayb qidirmayman. Avval nima bo'lganini tushunamiz.
+    showIf: []
+    effects:
+    - variable: f_calm_team
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC13-08a
+  - id: SC13-07b
+    speaker: PLAYER
+    choice: DC03
+    text: Kim qilgan bo'lsa, o'zi biladi. Men topaman.
+    showIf: []
+    effects: []
+    next: SC13-08b
+  - id: SC13-08a
+    speaker: P04
+    choice: 
+    text: Birinchi marta kimdir tinch gapirdi.
+    showIf: []
+    effects: []
+    next: SC13-09
+  - id: SC13-08b
+    speaker: P03
+    choice: 
+    text: Qattiq gapirding. Aybdor buni sezdi.
+    showIf: []
+    effects: []
+    next: SC13-09
+  - id: SC13-09
+    speaker: NARR
+    choice: 
+    text: Endi qaror qabul qilish kerak.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC13-10a
+    speaker: PLAYER
+    choice: CH06
+    text: Jasur, men bilan yolg'iz gaplashamiz.
+    showIf:
+    - variable: trust
+      op: 2
+      value: 2
+    effects:
+    - variable: evidence
+      op: 0
+      value: 1
+      onlyIf: []
+    - variable: f_jasur_confessed
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC13-11a
+  - id: SC13-10b
+    speaker: PLAYER
+    choice: CH06
+    text: Hammamiz bir joyda gaplashamiz. Hech kimni ayblamayman.
+    showIf: []
+    effects:
+    - variable: trust
+      op: 0
+      value: 1
+      onlyIf: []
+    next: SC13-11b
+  - id: SC13-10c
+    speaker: PLAYER
+    choice: CH06
+    text: Hozircha hech kimga aytmaymiz. Kuzataman.
+    showIf: []
+    effects: []
+    next: SC13-11c
+  - id: SC13-11a
+    speaker: P05
+    choice: 
+    text: Yaxshi. Ketdik.
+    showIf: []
+    effects: []
+    next: SC14
+  - id: SC13-11b
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin hech kim tan olmaydi. Biz hali bir jamoamiz.
+    showIf: []
+    effects: []
+    next: SC16
+  - id: SC13-11c
+    speaker: P03
+    choice: 
+    text: Jim turish ham qaror. Faqat ko'z-quloq ochiq tur.
+    showIf: []
+    effects: []
+    next: SC16
+  effects: []
+  exits:
+  - conditions:
+    - variable: f_jasur_confessed
+      op: 0
+      value: 1
+    nextSceneId: SC14
+    note: CH06(a)
+  - conditions: []
+    nextSceneId: SC16
+    note: CH06(b), CH06(c)

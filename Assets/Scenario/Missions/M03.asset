@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82d627179a1fbf846bc6fc4fcc0f2482, type: 3}
+  m_Name: M03
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.MissionData
+  id: M03
+  title: Yomg'ir poygasi
+  plotRole: 'Murakkablik oshadi: ob-havo qoidasi va antagonist paydo bo''ladi.'
+  sceneIds:
+  - SC09
+  - SC10
+  - SC11
+  - SC12
+  entryScene: SC09
+  exitScenes:
+  - SC12
+  unlockCondition: M02 tugagan (SC08 ko'rilgan).
+  goal: Yomg'irli poygani tugatish va nosozlik sababini tushunish.
+  situationChange: Kesilgan shlang topiladi; sabotaj endi haqiqat.
+  choiceIds:
+  - CH04
+  - CH05
+  durationMin: 4
+  passport: "IDENTIFIKATSIYA: Syujetdagi o'rni: murakkablik oshadi, antagonist paydo bo'ladi. Kirish sahnasi: SC09. Chiqish sahnasi: SC12 (keyin M04, SC13). Sahnalar: SC09\u2013SC12.\nISHGA TUSHIRISH: M02 tugagan (SC08 ko'rilgan) bo'lsa ochiladi. Holat o'tgan qarorlarga bog'liq (f_tires, f_madina_loyal va boshqalar). Maqsad: \xABYomg'irli poygani tugatish va nosozlik sababini tushunish\xBB.\nVAZIFA VA HARAKATLAR: Maqsad: Anvar taklifiga javob berish, shina tanlash, yomg'irli poygani tugatish. Harakatlar: SC09 dialog (DC02, CH04) \u2192 SC10 shina tanlovi (CH05) \u2192 SC11 poyga (rejim shinaga bog'liq) \u2192 SC12 kesilgan shlangni ko'rish. Natija: race_result va evidence.\nZIDDIYAT: To'siqlar: sirpanchiq yo'l; Anvarning bosimi. Yechim usullari: (1) yomg'ir shinasi: yopishqoq (grip) rejimi, chiziq aniq bo'ladi; (2) quruq shina: sirpanish rejimi, nitro xavfli, lekin pul sarflanmaydi. Anvar taklifi: pul olish yoki mustaqil qolish.\nTANLOV: CH04 (SC09): uchala variant doim mavjud. CH05 (SC10): (a) f_tires == 1; (b) f_tires == 0 va budget \u2265 2; (c) doim mavjud. Oqibatlar: f_anvar_deal (M04 da evidence \u22121 va SC15 yopiladi), f_wet_tyres (poyga rejimi).\nYAKUNLANISH: Muvaffaqiyat: poyga tugatildi, SC12 ko'rildi. Muvaffaqiyatsizlik: race_result = 0 (ochko yo'q, davom etiladi). Mukofot: ochko, evidence +1. Sarf: budget \u22122 (CH05b), CH04a da +2 (trust \u22121). Keyingi: SC13 (M04).\nMOBIL SESSIYA: Taxminiy vaqt: \u22484\u20135 daqiqa. Saqlash: CH04 dan, CH05 dan keyin, poyga natijasidan keyin. Pauza: poyga to'xtaydi, qaytganda 3-2-1 hisobi. Chiqish: poygadan chiqilsa poyga boshidan (shina tanlovi saqlanadi). Qaytish: \xABShina: yomg'ir/quruq\xBB eslatmasi."

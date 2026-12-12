@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ed330d4a96d174595f7c4bea9fc919, type: 3}
+  m_Name: budget
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.VariableData
+  id: budget
+  displayName: Byudjet
+  type: 0
+  initial: 5
+  min: 0
+  max: 10
+  description: Jamoaning qolgan mablag'i (shartli birlik).
+  rules: Qiymat har doim [0..10] oralig'ida qisqartiriladi (clamp). CH01, CH03, CH05 variantlari sarflaydi; CH04(a) +2 beradi; SC16 da race_result==0 bo'lsa -1.

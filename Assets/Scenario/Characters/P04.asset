@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8118c6c474936474eaf6e90d598b60eb, type: 3}
+  m_Name: P04
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.CharacterData
+  id: P04
+  displayName: Madina Qodirova
+  age: 24
+  role: Jamoaning haydovchisi.
+  externalGoal: Chempionatda ko'zga tushib, katta jamoaga o'tish.
+  innerNeed: Xatosidan keyin ham tan olinishi va o'ziga ishonish.
+  motivation: Isbotlash istagi; qizlar avtosportida o'z o'rnini topish.
+  fear: Yana xato qilish va jamoa oldida kulgi bo'lish.
+  conflict: Ma'mur ehtiyotkorligi bilan; Anvar jamoasining taklifi bilan (u haqida eshitgan).
+  speechStyle: "Tez, qisqa va hissiyotli gaplar; gapni \xABxo'p, lekin...\xBB bilan boshlaydi; ba'zan hazil."
+  finalChange: 'END01: ishonchli chempion haydovchi. END02: haqiqat uchun jamoada qoladi. END03: yana bir mavsumga qaror qiladi yoki ketadi (f_madina_loyal ga qarab).'
+  relations:
+  - targetId: P01
+    kind: haydovchi
+    note: f_madina_loyal CH08(b) tavakkal rejasini ochadi.
+  - targetId: P03
+    kind: ehtiyotkor
+    note: Ma'mur sekinlashishni so'raydi, Madina tezlashishni.

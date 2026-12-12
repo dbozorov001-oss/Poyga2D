@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC21
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC21
+  title: 'Yakun: Haqiqat narxi'
+  type: 5
+  missionId: M05
+  entry: []
+  location: Hakamlar xonasi
+  participants:
+  - P01
+  - P02
+  - P03
+  - P04
+  - P05
+  purpose: END02 yakuniy sahnasi.
+  events: 'Haqiqat narxi: sabotaj hakamlarga fosh qilinadi, Turon Motors chetlatiladi.'
+  choiceIds: []
+  lines:
+  - id: SC21-01
+    speaker: NARR
+    choice: 
+    text: Hakamlar xonasi. Dalillar stolda yotibdi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC21-02
+    speaker: P02
+    choice: 
+    text: Men faqat xodimlarimni asrashga harakat qildim.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC21-03
+    speaker: P01
+    choice: 
+    text: Shuning uchun boshqalarning mashinasini buzdingizmi?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC21-04
+    speaker: NARR
+    choice: 
+    text: Turon Motors mavsumdan chetlatildi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC21-05
+    speaker: P05
+    choice: 
+    text: Men javob beraman. Hammasini o'zim aytib berdim.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 1
+    - variable: f_jasur_candid
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC21-06
+    speaker: P05
+    choice: 
+    text: Men javob beraman. Qarzim meni shu yo'lga solgan edi.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 1
+    - variable: f_jasur_candid
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC21-07
+    speaker: NARR
+    choice: 
+    text: Jasur jamoada emas, lekin dalil bergani inobatga olindi.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC21-08
+    speaker: P04
+    choice: 
+    text: Ochkolarimiz ham yomon emas edi! Haqiqat ham, g'alaba ham.
+    showIf:
+    - variable: points
+      op: 2
+      value: 50
+    effects: []
+    next: 
+  - id: SC21-09
+    speaker: P04
+    choice: 
+    text: Chempionlik uchun emas, haqiqat uchun o'ynadik.
+    showIf:
+    - variable: points
+      op: 3
+      value: 49
+    effects: []
+    next: 
+  - id: SC21-10
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin sening hech qachon ketmasligingni bilardim.
+    showIf:
+    - variable: f_madina_pride
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC21-11
+    speaker: NARR
+    choice: 
+    text: 'YAKUN 2: Haqiqat narxi. Jamoa tirik, hakamlar ishonchi tiklandi.'
+    showIf: []
+    effects: []
+    next: 
+  effects: []
+  exits: []

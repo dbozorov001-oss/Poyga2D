@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC08
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC08
+  title: Shahar ko'chasi poygasi
+  type: 2
+  missionId: M02
+  entry: []
+  location: Shahar ko'chasi trassasi
+  participants:
+  - P01
+  - P04
+  purpose: 'Mustaqil qo''llash: burilish chizig''i + nitro boshqaruvi, sozlash natijasi mashina xususiyatiga ta''sir qiladi.'
+  events: Hisoblanadigan birinchi poyga. Sozlash usuli mashina barqarorligini belgilaydi.
+  choiceIds: []
+  lines:
+  - id: SC08-01
+    speaker: NARR
+    choice: 
+    text: Shahar ko'chasi. Devorlar yaqin. Burilishlar keskin.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC08-02
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin devorga yaqin chiqmaymanmi?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC08-03
+    speaker: P03
+    choice: 
+    text: Shinani asra.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC08-04
+    speaker: P05
+    choice: 
+    text: Data yaxshi, ya'ni sozlash ishladi.
+    showIf:
+    - variable: f_telemetry
+      op: 0
+      value: 1
+    - variable: race_result
+      op: 2
+      value: 1
+    effects: []
+    next: 
+  - id: SC08-05
+    speaker: P03
+    choice: 
+    text: Qo'l aldamadi.
+    showIf:
+    - variable: f_old_way
+      op: 0
+      value: 1
+    - variable: race_result
+      op: 2
+      value: 1
+    effects: []
+    next: 
+  - id: SC08-06
+    speaker: P04
+    choice: 
+    text: Birinchi! Eshityapsanmi, jamoa!
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 3
+    effects: []
+    next: 
+  - id: SC08-07
+    speaker: P04
+    choice: 
+    text: Podium! Yaxshi boshlandi.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 2
+    effects: []
+    next: 
+  - id: SC08-08
+    speaker: P04
+    choice: 
+    text: Tugatdim. Ochko bor.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC08-09
+    speaker: NARR
+    choice: 
+    text: Mashina to'xtadi. Bu safar ochko yo'q, lekin mavsum davom etadi.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  effects:
+  - variable: points
+    op: 0
+    value: 25
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 3
+  - variable: points
+    op: 0
+    value: 15
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 2
+  - variable: points
+    op: 0
+    value: 8
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 1
+  exits:
+  - conditions: []
+    nextSceneId: SC09
+    note: Natijadan qat'i nazar (oqibat bilan davom etish)

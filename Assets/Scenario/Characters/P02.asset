@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8118c6c474936474eaf6e90d598b60eb, type: 3}
+  m_Name: P02
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.CharacterData
+  id: P02
+  displayName: Anvar Rahimov
+  age: 48
+  role: "Antagonist, \xABTuron Motors\xBB jamoasining boshlig'i."
+  externalGoal: "\xABTuron Motors\xBB ning mavsum chempioni bo'lishi."
+  innerNeed: Boshqa chiqish yo'li yo'qligini tan olish va xodimlari oldidagi javobgarlikdan qutulish.
+  motivation: "Asosiy homiy shartnomasi chempionlikka bog'langan. Jamoa yutmasa, 40 ta xodim ishsiz qoladi va Turon bankrot bo'ladi. Shu sababli u sabotajni \xABzarur yomonlik\xBB deb baholaydi."
+  fear: Bankrotlik va xodimlari oldida sharmandalik.
+  conflict: Sardor bilan g'alaba uchun; Jasur bilan (uni qarz orqali nazorat qiladi); o'z vijdoni bilan.
+  speechStyle: "Silliq, hurmatli, uzun jumlalar; \xABdo'stona maslahat\xBB ko'rinishidagi yashirin tahdid; Sardorni \xABukam\xBB deb ataydi."
+  finalChange: 'END01: yangi homiy izlashga majbur bo''ladi va yo''qotishni tan oladi. END02: fosh bo''ladi va diskvalifikatsiya qilinadi. END03: chempion bo''ladi, lekin sir yopiq qoladi.'
+  relations:
+  - targetId: P01
+    kind: raqib
+    note: Taklif qiladi (CH04) va bosim o'tkazadi.
+  - targetId: P05
+    kind: bog'liq
+    note: Jasurning qarzini to'lab, uni sabotajga majbur qilgan.

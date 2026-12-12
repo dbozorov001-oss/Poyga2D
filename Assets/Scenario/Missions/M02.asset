@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82d627179a1fbf846bc6fc4fcc0f2482, type: 3}
+  m_Name: M02
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.MissionData
+  id: M02
+  title: Ustaxona
+  plotRole: Resurslarni boshqarish va usul tanlash; birinchi ko'rsatkichlar.
+  sceneIds:
+  - SC05
+  - SC06
+  - SC07
+  - SC08
+  entryScene: SC05
+  exitScenes:
+  - SC08
+  unlockCondition: M01 tugagan (SC04 ko'rilgan).
+  goal: Mashinani sozlash va shahar poygasini tugatish.
+  situationChange: Birinchi shubhali iz topiladi (evidence=1).
+  choiceIds:
+  - CH03
+  durationMin: 5
+  passport: "IDENTIFIKATSIYA: Syujetdagi o'rni: resurslarni boshqarish va usul tanlash. Kirish sahnasi: SC05. Chiqish sahnasi: SC08 (keyin M03, SC09). Sahnalar: SC05\u2013SC08.\nISHGA TUSHIRISH: M01 tugagan (SC04 ko'rilgan) bo'lsa ochiladi. Holat: budget 2\u20264, trust 1\u20264. Maqsad: \xABMashinani sozlash va shahar poygasini tugatish\xBB.\nVAZIFA VA HARAKATLAR: Maqsad: sozlash usulini tanlab, mashinani barqarorlashtirish va poygani tugatish. Harakatlar: SC05 dialog (CH03) \u2192 SC06 yoki SC07 (tarmoq) \u2192 SC08 garaj ekrani: uchta slayderni sudrash (drag) \u2192 shahar poygasi (surish + bosib turish). Tekshiriladigan natija: barqarorlik 0\u20133, race_result.\nZIDDIYAT: To'siqlar: Ma'mur va Jasur kelisha olmaydi; devorlarga yaqin keskin burilishlar. Yechim usullari: (1) Ma'murning eski usuli: qo'lda sozlash, ko'rsatma yo'q, tebranish orqali his etish; (2) Jasurning telemetriyasi: maqsadli zona ko'rinadi, budget \u22121.\nTANLOV: CH03 (SC05): (a) doim mavjud; (b) budget \u2265 1. Oqibat: f_old_way yoki f_telemetry; sozlash usuli o'zgaradi; SC06 va SC07 dan faqat bittasi ochiladi (evidence +1).\nYAKUNLANISH: Muvaffaqiyat: poyga tugatildi (race_result \u2265 1), ochko olinadi (8/15/25). Muvaffaqiyatsizlik: race_result = 0, ochko yo'q, hikoya davom etadi. Mukofot: evidence = 1, trust +1 (faqat SC07). Sarf: budget \u22121 (faqat telemetriya). Keyingi: SC09 (M03).\nMOBIL SESSIYA: Taxminiy vaqt: \u22485 daqiqa. Saqlash: CH03 dan keyin, garaj ekranidan chiqishda (slayder qiymatlari saqlanadi), poyga natijasidan keyin. Pauza: poyga to'xtaydi. Chiqish: garajdan chiqilsa slayderlar o'sha holatda qoladi. Qaytish: \xABSiz Ma'mur/Jasur usulini tanlagansiz\xBB eslatmasi."

@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC05
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC05
+  title: Ustaxona kechasi
+  type: 1
+  missionId: M02
+  entry: []
+  location: Ustaxona, kechqurun
+  participants:
+  - P01
+  - P03
+  - P05
+  purpose: Sozlash usulini tanlash (eski usul yoki telemetriya).
+  events: Ma'mur va Jasur munozara qilmoqda. Sardor qaror qabul qilishi kerak.
+  choiceIds:
+  - CH03
+  lines:
+  - id: SC05-01
+    speaker: NARR
+    choice: 
+    text: Ustaxona kechasi. Ma'mur va Jasur mashina ostida kelisha olmayapti.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC05-02
+    speaker: P05
+    choice: 
+    text: 'Ma''mur aka, data aniq ko''rsatyapti: front brake... ya''ni oldingi tormoz bosimi notekis.'
+    showIf: []
+    effects: []
+    next: 
+  - id: SC05-03
+    speaker: P03
+    choice: 
+    text: Qo'lim bilan sezmasam, mashina gapirmaydi. Sensor bilan ish bitmaydi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC05-04
+    speaker: P05
+    choice: 
+    text: Lekin sensor charchamaydi, aka. Telemetriya bir soatda hamma narsani ko'rsatadi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC05-05
+    speaker: P01
+    choice: 
+    text: Ikkingiz ham haqsiz. Lekin bugun bitta usul tanlanadi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC05-06a
+    speaker: PLAYER
+    choice: CH03
+    text: Ma'mur aka, bu safar sizning yo'lingiz.
+    showIf: []
+    effects:
+    - variable: f_old_way
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC05-07a
+  - id: SC05-06b
+    speaker: PLAYER
+    choice: CH03
+    text: Jasur, ma'lumotlarni ko'raylik.
+    showIf:
+    - variable: budget
+      op: 2
+      value: 1
+    effects:
+    - variable: budget
+      op: 0
+      value: -1
+      onlyIf: []
+    - variable: f_telemetry
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC05-07b
+  - id: SC05-07a
+    speaker: P03
+    choice: 
+    text: Yaxshi. Qo'lni hech narsa aldamaydi.
+    showIf: []
+    effects: []
+    next: SC07
+  - id: SC05-07b
+    speaker: P05
+    choice: 
+    text: Yaxshi, ya'ni... rahmat. Hozir hammasini ekranga chiqaraman.
+    showIf: []
+    effects: []
+    next: SC06
+  effects: []
+  exits:
+  - conditions:
+    - variable: f_telemetry
+      op: 0
+      value: 1
+    nextSceneId: SC06
+    note: CH03(b)
+  - conditions:
+    - variable: f_old_way
+      op: 0
+      value: 1
+    nextSceneId: SC07
+    note: CH03(a)

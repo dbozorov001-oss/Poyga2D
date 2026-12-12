@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82d627179a1fbf846bc6fc4fcc0f2482, type: 3}
+  m_Name: M04
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.MissionData
+  id: M04
+  title: Sabotaj
+  plotRole: 'Burilish: dalil to''plash va shubha.'
+  sceneIds:
+  - SC13
+  - SC14
+  - SC15
+  - SC16
+  entryScene: SC13
+  exitScenes:
+  - SC16
+  unlockCondition: M03 tugagan (SC12 ko'rilgan).
+  goal: Sabotajchini aniqlash va chidamlilik poygasini tugatish.
+  situationChange: Antagonist motivatsiyasi ochiladi (SC15) yoki shubha jamoa ichida qoladi.
+  choiceIds:
+  - CH06
+  - CH07
+  durationMin: 5
+  passport: "IDENTIFIKATSIYA: Syujetdagi o'rni: burilish, dalil to'plash. Kirish sahnasi: SC13. Chiqish sahnasi: SC16 (keyin M05, SC17). Sahnalar: SC13\u2013SC16.\nISHGA TUSHIRISH: M03 tugagan (SC12 ko'rilgan) bo'lsa ochiladi. Holat: evidence 1\u20262. Maqsad: \xABSabotajchini aniqlash va chidamlilik poygasini tugatish\xBB.\nVAZIFA VA HARAKATLAR: Maqsad: shubhani boshqarish, dalil to'plash, chidamlilik poygasi. Harakatlar: SC13 dialog (DC03, CH06) \u2192 (ixtiyoriy) SC14 Jasurning iqrori (DC05, CH07) \u2192 (ixtiyoriy) SC15 Anvar bilan yuzma-yuz \u2192 SC16 poyga: surish, nitro, dvigatel haroratini kuzatish, pit-stop (tegish).\nZIDDIYAT: To'siqlar: shubha va ishonch; dvigatel qizishi va shina eskirishi. Yechim usullari: (1) Jasurni yakka so'roq qilish (dalil bor, lekin munosabat xavf ostida); (2) ochiq jamoaviy gap (ishonch o'sadi, dalil yo'q); (3) kuzatish (hech narsa o'zgarmaydi).\nTANLOV: CH06 (SC13): (a) trust \u2265 2; (b), (c) doim mavjud. CH07 (SC14): ikkalasi doim mavjud. Oqibatlar: evidence, f_jasur_stays, SC15 ga yo'l (evidence \u2265 3).\nYAKUNLANISH: Muvaffaqiyat: poyga tugatildi. Muvaffaqiyatsizlik: race_result = 0 \u2192 budget \u22121 (eng kamida 0), davom etiladi. Mukofot: ochko, SC15 da antagonist sababi ochiladi. Keyingi: SC17 (M05).\nMOBIL SESSIYA: Taxminiy vaqt: \u22485 daqiqa (SC14 va SC15 ko'rilsa \u22486). Saqlash: CH06 va CH07 dan keyin, SC15 oxirida, poyga natijasidan keyin. Pauza: poyga to'xtaydi. Chiqish: dialog o'rtasida chiqilsa shu qatordan. Qaytish: maqsadlar jurnalida \xABDalillar: n/3\xBB."

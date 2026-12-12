@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC17
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC17
+  title: Final oldidan kecha
+  type: 1
+  missionId: M05
+  entry: []
+  location: Ustaxona, tun
+  participants:
+  - P01
+  - P03
+  - P04
+  purpose: Final strategiyani tanlash; oldingi qarorlar replikalarda ko'rinadi.
+  events: Madina so'nggi poyga haqida gapiradi. Ma'mur mashinani oxirgi marta tekshiradi.
+  choiceIds:
+  - CH08
+  lines:
+  - id: SC17-01
+    speaker: NARR
+    choice: 
+    text: Ustaxona. Tun yarmi. Mashina tayyor turibdi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC17-02
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin sen birinchi bo'lib menga ishongansan. Buni unutmayman.
+    showIf:
+    - variable: f_madina_loyal
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC17-03
+    speaker: P04
+    choice: 
+    text: 'Xo''p, lekin esimda: qo''rqqanimda kimdir mendan yuz o''girgan edi.'
+    showIf:
+    - variable: f_madina_loyal
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC17-04
+    speaker: P03
+    choice: 
+    text: Jasur ham shu yerda. Yosh, lekin qo'li to'g'ri. Qaror sening.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC17-05
+    speaker: P03
+    choice: 
+    text: Jasursiz telemetriya jim. Qo'l bilan chiqamiz, eskicha.
+    showIf:
+    - variable: f_jasur_stays
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC17-06
+    speaker: P03
+    choice: 
+    text: Anvar bilan gaplashding. U qo'rqmaydi, deb o'ylaysan. Lekin u qo'rqadi.
+    showIf:
+    - variable: f_anvar_confronted
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC17-07a
+    speaker: PLAYER
+    choice: DC04
+    text: Ertaga faqat o'zing uchun hayda.
+    showIf: []
+    effects:
+    - variable: f_madina_pride
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC17-08a
+  - id: SC17-07b
+    speaker: PLAYER
+    choice: DC04
+    text: Ertaga jamoa uchun hayda.
+    showIf: []
+    effects: []
+    next: SC17-08b
+  - id: SC17-08a
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin eshityapman. O'zim uchun.
+    showIf: []
+    effects: []
+    next: SC17-09
+  - id: SC17-08b
+    speaker: P04
+    choice: 
+    text: Jamoa uchun. Og'irroq, lekin chiroyli.
+    showIf: []
+    effects: []
+    next: SC17-09
+  - id: SC17-09
+    speaker: NARR
+    choice: 
+    text: Final poyga strategiyasini tanlang.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC17-10a
+    speaker: PLAYER
+    choice: CH08
+    text: Ochko yig'amiz. Tavakkal qilmaymiz.
+    showIf: []
+    effects: []
+    next: SC17-11a
+  - id: SC17-10b
+    speaker: PLAYER
+    choice: CH08
+    text: Madina, bu poygada oxirigacha bosamiz.
+    showIf:
+    - variable: f_madina_loyal
+      op: 0
+      value: 1
+    - variable: trust
+      op: 2
+      value: 3
+    effects:
+    - variable: f_risk_plan
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC17-11b
+  - id: SC17-10c
+    speaker: PLAYER
+    choice: CH08
+    text: Poygadan oldin hakamlarga hamma dalilni topshiraman.
+    showIf:
+    - variable: evidence
+      op: 2
+      value: 3
+    effects:
+    - variable: f_exposed
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC17-11c
+  - id: SC17-11a
+    speaker: P03
+    choice: 
+    text: Aql bilan. Otang ham shunday o'ylardi.
+    showIf: []
+    effects: []
+    next: SC18
+  - id: SC17-11b
+    speaker: P04
+    choice: 
+    text: Oxirigacha. Ko'rasan!
+    showIf: []
+    effects: []
+    next: SC18
+  - id: SC17-11c
+    speaker: P03
+    choice: 
+    text: Haq so'z ochiq aytilishi kerak. Boraver.
+    showIf: []
+    effects: []
+    next: SC18
+  effects: []
+  exits:
+  - conditions: []
+    nextSceneId: SC18
+    note: CH08 ning har qanday varianti

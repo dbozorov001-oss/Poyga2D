@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC18
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC18
+  title: Final poyga
+  type: 2
+  missionId: M05
+  entry: []
+  location: Final trassa
+  participants:
+  - P01
+  - P04
+  purpose: 'Kulminatsiya: strategiya (xavfsiz yoki hujum) poyga rejimini belgilaydi.'
+  events: 'f_risk_plan=1: cheksiz nitro zonalari, xato jazosi katta. Aks holda ehtiyotkor rejim.'
+  choiceIds: []
+  lines:
+  - id: SC18-01
+    speaker: NARR
+    choice: 
+    text: 'Final poyga. Ehtiyotkor rejim: nitro cheklangan, xato jazosi kichik.'
+    showIf:
+    - variable: f_risk_plan
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC18-02
+    speaker: NARR
+    choice: 
+    text: 'Hujum rejimi: nitro cheksiz zonalarda. Xato jazosi katta!'
+    showIf:
+    - variable: f_risk_plan
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC18-03
+    speaker: P04
+    choice: 
+    text: Xo'p, lekin hamma narsa ertaga bo'ladi, deb o'ylama. Bugun!
+    showIf: []
+    effects: []
+    next: 
+  - id: SC18-04
+    speaker: P04
+    choice: 
+    text: Chempion! Eshityapsanmi, Sardor?
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 3
+    effects: []
+    next: 
+  - id: SC18-05
+    speaker: P04
+    choice: 
+    text: Podium! Oxirgi aylanagacha olishdik.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 2
+    effects: []
+    next: 
+  - id: SC18-06
+    speaker: P04
+    choice: 
+    text: Tugatdim. Bor kuchim bilan.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC18-07
+    speaker: NARR
+    choice: 
+    text: Mashina yo'ldan chiqdi. Bu poygada ochko yo'q.
+    showIf:
+    - variable: race_result
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  effects:
+  - variable: points
+    op: 0
+    value: 25
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 3
+  - variable: points
+    op: 0
+    value: 15
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 2
+  - variable: points
+    op: 0
+    value: 8
+    onlyIf:
+    - variable: race_result
+      op: 0
+      value: 1
+  exits:
+  - conditions: []
+    nextSceneId: SC19
+    note: Natijadan qat'i nazar

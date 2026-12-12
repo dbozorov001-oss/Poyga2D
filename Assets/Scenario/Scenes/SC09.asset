@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64b52916389e19c4a99dbdd18f7cc5a0, type: 3}
+  m_Name: SC09
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.SceneData
+  id: SC09
+  title: Anvar Rahimov bilan uchrashuv
+  type: 1
+  missionId: M03
+  entry: []
+  location: Poyga oldidagi paddok
+  participants:
+  - P01
+  - P02
+  purpose: Antagonistni tanishtirish va hamkorlik taklifi bilan sinash.
+  events: Anvar kelib, qarzlarni eslatadi va yordam taklif qiladi.
+  choiceIds:
+  - CH04
+  lines:
+  - id: SC09-01
+    speaker: NARR
+    choice: 
+    text: Poyga oldidagi paddok. Oq mashina yonida Anvar Rahimov turibdi.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC09-02
+    speaker: P02
+    choice: 
+    text: Sardorjon, ukam! Otangning jamoasi hali tirik ekan, xursand bo'ldim.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC09-03
+    speaker: P01
+    choice: 
+    text: Salom, Anvar aka. Nima kerak?
+    showIf: []
+    effects: []
+    next: 
+  - id: SC09-04
+    speaker: P02
+    choice: 
+    text: Yangi shinalar olibsan, eshitdim. Qarz bilan o'ynash qiyin bo'lsa kerak, ukam.
+    showIf:
+    - variable: f_tires
+      op: 0
+      value: 1
+    effects: []
+    next: 
+  - id: SC09-05
+    speaker: P02
+    choice: 
+    text: Eski shinalar bilan chiqayapsan, ukam. Xavfli bu, mashinaning qadrini bilaman.
+    showIf:
+    - variable: f_tires
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC09-06
+    speaker: P02
+    choice: 
+    text: Madinangiz yaxshi haydovchi. Lekin jamoada hamma ham uni qo'llamaydi, deb eshitdim.
+    showIf:
+    - variable: f_madina_loyal
+      op: 0
+      value: 0
+    effects: []
+    next: 
+  - id: SC09-07
+    speaker: P01
+    choice: 
+    text: Siz hamma narsani eshitasiz, Anvar aka.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC09-08a
+    speaker: PLAYER
+    choice: DC02
+    text: Gapingizni ochiq ayting, Anvar aka.
+    showIf: []
+    effects: []
+    next: SC09-09a
+  - id: SC09-08b
+    speaker: PLAYER
+    choice: DC02
+    text: Men sizga ukam emasman. Ish haqida gaplashamiz.
+    showIf: []
+    effects:
+    - variable: f_anvar_hostile
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC09-09b
+  - id: SC09-09a
+    speaker: P02
+    choice: 
+    text: Ochiq? Yaxshi, ukam. Gap oddiy.
+    showIf: []
+    effects: []
+    next: SC09-10
+  - id: SC09-09b
+    speaker: P02
+    choice: 
+    text: Shoshma, Sardor. Otang ham shunday gapirardi. Mayli, ish haqida.
+    showIf: []
+    effects: []
+    next: SC09-10
+  - id: SC09-10
+    speaker: P02
+    choice: 
+    text: Turon Motors senga ikki birlik beradi. Evaziga mavsum oxirida ustaxonang bizniki. Oddiy shartnoma.
+    showIf: []
+    effects: []
+    next: 
+  - id: SC09-11a
+    speaker: PLAYER
+    choice: CH04
+    text: Yaxshi, pul bizga kerak.
+    showIf: []
+    effects:
+    - variable: budget
+      op: 0
+      value: 2
+      onlyIf: []
+    - variable: trust
+      op: 0
+      value: -1
+      onlyIf: []
+    - variable: f_anvar_deal
+      op: 1
+      value: 1
+      onlyIf: []
+    next: SC09-12a
+  - id: SC09-11b
+    speaker: PLAYER
+    choice: CH04
+    text: Rahmat, o'zimiz uddalaymiz.
+    showIf: []
+    effects:
+    - variable: trust
+      op: 0
+      value: 1
+      onlyIf: []
+    next: SC09-12b
+  - id: SC09-11c
+    speaker: PLAYER
+    choice: CH04
+    text: Bir oz o'ylab ko'raman.
+    showIf: []
+    effects: []
+    next: SC09-12c
+  - id: SC09-12a
+    speaker: P02
+    choice: 
+    text: Aqlli odam. Shartnomani ertaga yuboraman, ukam.
+    showIf: []
+    effects: []
+    next: SC10
+  - id: SC09-12b
+    speaker: P02
+    choice: 
+    text: Mag'rursan. Otangga o'xshaysan. Poygada ko'rishamiz.
+    showIf: []
+    effects: []
+    next: SC10
+  - id: SC09-12c
+    speaker: P02
+    choice: 
+    text: O'yla, o'yla. Vaqt hammaga ham mehribon emas.
+    showIf: []
+    effects: []
+    next: SC10
+  effects: []
+  exits:
+  - conditions: []
+    nextSceneId: SC10
+    note: CH04 ning har qanday varianti

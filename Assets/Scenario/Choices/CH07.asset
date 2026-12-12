@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b98ef0e2a2026e4fba44ea73e078437, type: 3}
+  m_Name: CH07
+  m_EditorClassIdentifier: Assembly-CSharp::Scenario.ChoiceData
+  id: CH07
+  sceneId: SC14
+  prompt: Jasur sabotajni tan oldi. Uning taqdiri sizning qo'lingizda.
+  changesMissionMethod: 0
+  delayedNote: 'f_jasur_stays -> SC17 replikalari va yakunlardagi Jasur taqdiri (M05). Keyingi sahna SC14 chiqish shartlari bilan: evidence>=3 -> SC15, aks holda SC16.'
+  options:
+  - label: Kechirib, jamoada qoldirish
+    playerLine: Xatoingni tan olding. Birga tuzatamiz.
+    conditions: []
+    effects:
+    - variable: trust
+      op: 0
+      value: 1
+      onlyIf: []
+    - variable: f_jasur_stays
+      op: 1
+      value: 1
+      onlyIf: []
+    nextSceneId: 
+  - label: Ishdan bo'shatish
+    playerLine: Sen endi jamoada ishlamaysan.
+    conditions: []
+    effects:
+    - variable: trust
+      op: 0
+      value: -1
+      onlyIf: []
+    - variable: f_jasur_stays
+      op: 1
+      value: 0
+      onlyIf: []
+    nextSceneId: 
